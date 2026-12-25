@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stufftr: build with posts anyone can read</title>
+<meta name="description" content="stufftr is an open toolkit for apps on Nostr. Describe what people publish; the kit builds the form, the post and the page.">
+<link rel="stylesheet" href="/kit/ui.css">
+<script>const dark=matchMedia('(prefers-color-scheme: dark)');const paint=()=>document.documentElement.classList.toggle('dark',dark.matches);dark.addEventListener('change',paint);paint()</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--str-color-surface);color:var(--str-color-on-surface);font:1.0625rem/1.6 var(--str-font-family)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem)} h2{font-size:clamp(1.5rem,3.4vw,2.1rem)} h3{font-size:1.15rem;letter-spacing:0}
+p{margin:.6em 0;max-width:65ch}
+a{color:var(--str-color-primary)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;padding-block:1rem}
+header strong{font-size:1.25rem;margin-right:auto}
+header a{color:inherit;padding:.5rem 0}
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.soft{background:var(--str-color-surface-container)}
+.muted,small{color:var(--str-color-on-surface-variant)} small{font-size:.92rem}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.25rem;border-radius:var(--str-radius-full);font-weight:600;text-decoration:none;border:1px solid currentColor;color:inherit}
+.go.main{background:var(--field-ink);color:var(--field);border-color:var(--field-ink)}
+.go:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--str-color-primary);outline-offset:3px;border-radius:4px}
+.field :focus-visible{outline-color:var(--field-ink)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+pre{margin:0;overflow:auto;font:.84rem/1.5 var(--str-font-family-mono);tab-size:2}
+ul.links{list-style:none;padding:0;margin:0} ul.links li{padding:.7rem 0;border-top:1px solid var(--str-color-outline-variant)}
+ul.links a{font-weight:600} ul.links span{display:block;color:var(--str-color-on-surface-variant);font-size:.95rem}
+footer{padding:2rem 0 3rem;color:var(--str-color-on-surface-variant);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--field:#ffb224;--field-ink:#1d1a16;--paper:#fffdf8;--line:#1d1a16} .dark{--field:#e79a10;--paper:#fff4dd}
+.field{background:var(--field);color:var(--field-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(1.5rem,5vw,4rem);align-items:center}
+.hero{padding-top:clamp(1.5rem,4vw,3rem)} svg{width:100%;height:auto;display:block}
+.way{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem clamp(1.5rem,5vw,4rem);padding:clamp(2rem,5vw,3.5rem) 0;border-top:1px solid var(--str-color-outline-variant)}
+.way:first-child{border:0} .way h2+p{margin-top:.8rem}
+.code{background:var(--str-color-surface-container);padding:1rem 1.2rem;border-radius:var(--str-radius-md);margin:0 0 1rem}
+ul.links li:first-child{border-top:0;padding-top:0}
+.solid{background:var(--str-color-on-surface);color:var(--str-color-surface)}
+@media(max-width:50rem){.hero .wrap,.way{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:26rem;margin:auto}}
+</style>
+</head>
+<body>
+<header class="field"><div class="wrap"><strong>stufftr</strong><a href="#docs">Documentation</a><a href="/kit/examples/">Examples</a><a href="https://github.com/stufftr-org/kit">GitHub</a><a href="https://app.stufftr.org/">Open the app</a></div></header>
+<main>
+<section class="field hero"><div class="wrap">
+  <div><h1>Write it once. Show it anywhere.</h1>
+  <p>stufftr is an open toolkit for apps on <a href="https://nostr.com" style="color:inherit">Nostr</a>, a network where posts belong to the people who write them. A gig, a review or a wiki page made in one app also works in the others.</p>
+  <div class="row"><a class="go main" href="https://app.stufftr.org/">Open the app</a><a class="go" href="#docs">Read the documentation</a></div></div>
+  <svg viewBox="0 0 520 400" role="img" aria-label="A gig is written once, goes to several relays, and shows up in a zine, a map and a chat" font-family="inherit" fill="var(--line)">
+<g fill="none" stroke="var(--line)" stroke-width="3"><path d="M160 200C200 200 195 90 238 90M160 200H238M160 200C200 200 195 310 238 310"/><path d="M282 90C320 90 320 66 354 66M282 90C325 90 315 200 354 200M282 200H354M282 200C325 200 315 334 354 334M282 310C320 310 320 334 354 334M282 310C325 310 315 200 354 200"/></g>
+<g stroke="var(--line)" stroke-width="3" fill="var(--paper)"><circle cx="260" cy="90" r="22"/><circle cx="260" cy="200" r="22"/><circle cx="260" cy="310" r="22"/></g>
+<g fill="var(--line)"><circle cx="260" cy="90" r="7"/><circle cx="260" cy="200" r="7"/><circle cx="260" cy="310" r="7"/></g>
+<g transform="translate(10 154)"><rect width="150" height="92" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/><text x="16" y="32" font-weight="700" font-size="15">The Safety Pins</text><text x="16" y="54" font-size="14">Sunday, 19:30</text><rect x="16" y="66" width="82" height="8" rx="4" fill="var(--field)"/></g><g transform="translate(354 20)"><rect width="150" height="92" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/><text x="16" y="32" font-weight="700" font-size="17">A zine</text><text x="16" y="54" font-size="14">this week’s gigs</text><rect x="16" y="66" width="82" height="8" rx="4" fill="var(--field)"/></g><g transform="translate(354 154)"><rect width="150" height="92" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/><text x="16" y="32" font-weight="700" font-size="17">A map</text><text x="16" y="54" font-size="14">near the cellar</text><rect x="16" y="66" width="82" height="8" rx="4" fill="var(--field)"/></g><g transform="translate(354 288)"><rect width="150" height="92" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/><text x="16" y="32" font-weight="700" font-size="17">A chat</text><text x="16" y="54" font-size="14">who is going?</text><rect x="16" y="66" width="82" height="8" rx="4" fill="var(--field)"/></g>
+<text x="10" y="272" font-size="15">You write it once</text><text x="260" y="372" text-anchor="middle" font-size="15">relays keep it</text></svg>
+</div></section>
+<div class="wrap" id="docs">
+  <section class="way"><div><h2>I want to try it</h2><p class="muted">Nothing to install.</p></div><ul class="links"><li><a href="https://app.stufftr.org/">The app</a><span>Chat with friends and groups, in the browser or on your phone</span></li><li><a href="/kit/examples/gigs/">Gigs</a><span>A gig calendar with band pages</span></li><li><a href="/kit/examples/wiki-demo/">Wiki</a><span>Pages many people write</span></li><li><a href="/kit/examples/map-demo/">Maps</a><span>Places from Nostr and OpenStreetMap</span></li></ul></section>
+  <section class="way"><div><h2>I have a website</h2><p class="muted">Two lines in any HTML page.</p></div><div><pre class="code" tabindex="0">&lt;script type="module" src="https://stufftr.org/kit/stufftr.js"&gt;&lt;/script&gt;
+&lt;str-post mode="compose"&gt;&lt;/str-post&gt;</pre><ul class="links"><li><a href="https://github.com/stufftr-org/kit/blob/main/packages/cdn/README.md">The script file</a><span>Everything it contains, and smaller parts for smaller pages</span></li><li><a href="/kit/examples/dashboard-demo/">Pages from data</a><span>A whole page and its theme as one JSON</span></li><li><a href="/kit/examples/support/">Support page</a><span>Ways to support a project</span></li></ul></div></section>
+  <section class="way"><div><h2>I have an idea, but don’t code</h2><p class="muted">Put fields together and publish your own post type.</p></div><ul class="links"><li><a href="/kit/manifest-creator/">The creator</a><span>See the form while you build it</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md">Describe your own post type or page</a><span>The format, with examples</span></li></ul></section>
+  <section class="way"><div><h2>I build apps</h2><p class="muted">Web components, React, or only the logic.</p></div><ul class="links"><li><a href="https://github.com/stufftr-org/kit/blob/main/QUICKSTART.md">Quick start</a><span>HTML, React, Next.js, or without any interface</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/USAGE_GUIDE.md">Usage guide</a><span>Package by package</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/INTEGRATION.md">Put it into your app</a><span>Signing in, relays, uploads</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/PLUGINS.md">Write a plugin</a><span>Your own field, view or action</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/NOSTR_CONVENTIONS.md">Events on Nostr</a><span>What is published, so other apps can read it</span></li><li><a href="https://github.com/stufftr-org/kit">Source code</a><span>Packages, issues and plans</span></li></ul></section>
+</div>
+</main>
+<footer><div class="wrap">Early work: things still change before version 1. Formerly nostr-post. The name: Stuff Transmitted by Relays. <a href="https://github.com/stufftr-org/kit/issues">Report a problem</a></div></footer>
+</body>
+</html>

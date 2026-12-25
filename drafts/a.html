@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stufftr: build with posts anyone can read</title>
+<meta name="description" content="stufftr is an open toolkit for apps on Nostr. Describe what people publish; the kit builds the form, the post and the page.">
+<link rel="stylesheet" href="/kit/ui.css">
+<script>const dark=matchMedia('(prefers-color-scheme: dark)');const paint=()=>document.documentElement.classList.toggle('dark',dark.matches);dark.addEventListener('change',paint);paint()</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--str-color-surface);color:var(--str-color-on-surface);font:1.0625rem/1.6 var(--str-font-family)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem)} h2{font-size:clamp(1.5rem,3.4vw,2.1rem)} h3{font-size:1.15rem;letter-spacing:0}
+p{margin:.6em 0;max-width:65ch}
+a{color:var(--str-color-primary)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;padding-block:1rem}
+header strong{font-size:1.25rem;margin-right:auto}
+header a{color:inherit;padding:.5rem 0}
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.soft{background:var(--str-color-surface-container)}
+.muted,small{color:var(--str-color-on-surface-variant)} small{font-size:.92rem}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.25rem;border-radius:var(--str-radius-full);font-weight:600;text-decoration:none;border:1px solid currentColor;color:inherit}
+.go.main{background:var(--field-ink);color:var(--field);border-color:var(--field-ink)}
+.go:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--str-color-primary);outline-offset:3px;border-radius:4px}
+.field :focus-visible{outline-color:var(--field-ink)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+pre{margin:0;overflow:auto;font:.84rem/1.5 var(--str-font-family-mono);tab-size:2}
+ul.links{list-style:none;padding:0;margin:0} ul.links li{padding:.7rem 0;border-top:1px solid var(--str-color-outline-variant)}
+ul.links a{font-weight:600} ul.links span{display:block;color:var(--str-color-on-surface-variant);font-size:.95rem}
+footer{padding:2rem 0 3rem;color:var(--str-color-on-surface-variant);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--field:#1b3fd1;--field-ink:#fff} .dark{--field:#132b8f}
+.field{background:var(--field);color:var(--field-ink)} .field p{color:inherit}
+.hero{padding-top:clamp(1.5rem,4vw,3rem)}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 1rem}
+.pick button{font:inherit;font-weight:600;min-height:44px;padding:.4rem 1.1rem;border-radius:var(--str-radius-full);border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--field-ink);color:var(--field)}
+.demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.demo>div{background:var(--str-color-surface);color:var(--str-color-on-surface);border-radius:var(--str-radius-lg);padding:1.1rem;min-width:0;min-height:12rem}
+.demo h2{font-size:1.05rem;letter-spacing:0;margin-bottom:.8rem} .demo pre{max-height:27rem}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,5vw,4rem);margin-top:1.5rem}
+.code{background:var(--str-color-surface-container-high);padding:1rem;border-radius:var(--str-radius-md);margin-top:.8rem}
+@media(max-width:56rem){.demo,.doors,.two{grid-template-columns:minmax(0,1fr)}.demo pre{max-height:15rem}}
+</style>
+</head>
+<body>
+<header class="field"><div class="wrap"><strong>stufftr</strong><a href="#docs">Documentation</a><a href="/kit/examples/">Examples</a><a href="https://github.com/stufftr-org/kit">GitHub</a><a href="https://app.stufftr.org/">Open the app</a></div></header>
+<main>
+<section class="field hero"><div class="wrap">
+  <h1>Describe it once. The form and the page are done.</h1>
+  <p>stufftr is an open toolkit for apps on <a href="https://nostr.com" style="color:inherit">Nostr</a>, a network where posts belong to the people who write them. You describe what people publish. Every app that uses the kit can then write it and show it.</p>
+  <div class="pick" role="group" aria-label="Example"></div>
+  <div class="demo">
+    <div><h2>You write this</h2><pre id="says" tabindex="0" aria-label="The description"></pre></div>
+    <div><h2>People fill this in</h2><str-render id="form"></str-render><p id="wait" class="muted">Loading the form…</p></div>
+    <div inert><h2>Others see this</h2><str-post id="seen" mode="view"></str-post><p id="problem" class="muted" role="status"></p></div>
+  </div>
+  <p><small style="color:inherit">This is the real kit. Change a field, and the post follows when you leave it. Nothing here is published.</small></p>
+</div></section>
+<section><div class="wrap doors">
+  <div><h2>Use the app</h2><p>Chat with friends and groups, in the browser or installed on your phone.</p><p><a href="https://app.stufftr.org/">Open app.stufftr.org</a></p></div>
+  <div><h2>Build without code</h2><p>Put fields together, see the form and publish your own post type.</p><p><a href="/kit/manifest-creator/">Open the creator</a></p></div>
+  <div><h2>Add it to your site</h2><p>Two lines in any HTML page.</p><pre class="code" tabindex="0">&lt;script type="module" src="https://stufftr.org/kit/stufftr.js"&gt;&lt;/script&gt;
+&lt;str-post mode="compose"&gt;&lt;/str-post&gt;</pre></div>
+</div></section>
+<section class="soft" id="docs"><div class="wrap"><h2>Documentation</h2><div class="two"><ul class="links"><li><a href="https://github.com/stufftr-org/kit/blob/main/QUICKSTART.md">Quick start</a><span>HTML, React, Next.js, or without any interface</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/packages/cdn/README.md">The script file</a><span>Everything it contains, and smaller parts for smaller pages</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md">Describe your own post type or page</a><span>The format, with examples</span></li></ul><ul class="links"><li><a href="https://github.com/stufftr-org/kit/blob/main/USAGE_GUIDE.md">Usage guide</a><span>Package by package</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/INTEGRATION.md">Put it into your app</a><span>Signing in, relays, uploads</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/PLUGINS.md">Write a plugin</a><span>Your own field, view or action</span></li><li><a href="https://github.com/stufftr-org/kit/blob/main/NOSTR_CONVENTIONS.md">Events on Nostr</a><span>What is published, so other apps can read it</span></li></ul></div></div></section>
+<section><div class="wrap"><h2>Made with it</h2><div class="two"><ul class="links"><li><a href="/kit/examples/gigs/">Gigs</a><span>A gig calendar with band pages</span></li><li><a href="/kit/examples/chat-pwa/">Chat</a><span>Private chats and groups, on the phone too</span></li><li><a href="/kit/examples/map-demo/">Maps</a><span>Places from Nostr and OpenStreetMap</span></li></ul><ul class="links"><li><a href="/kit/examples/wiki-demo/">Wiki</a><span>Pages many people write</span></li><li><a href="/kit/examples/dashboard-demo/">Pages from data</a><span>A whole page and its theme as one JSON</span></li><li><a href="/kit/examples/support/">Support page</a><span>Ways to support a project</span></li></ul></div><p style="margin-top:1.5rem"><a href="/kit/examples/">All examples</a></p></div></section>
+</main>
+<footer><div class="wrap">Early work: things still change before version 1. Formerly nostr-post. The name: Stuff Transmitted by Relays. <a href="https://github.com/stufftr-org/kit/issues">Report a problem</a></div></footer>
+<script type="module">
+const at=(kind,tagName)=>[{kind,target:'tag',tagName}], text=(kind)=>[{kind,target:'content'}];
+const K=31923, R=30078, json=(path)=>[{kind:R,target:'content',path}];
+// The three descriptions; `values`: what the form starts with
+const TYPES={
+  Gig:{id:'demo-gig',fields:{
+    title:['StrText',{label:'Who plays',type:'string',required:true,mapTo:at(K,'title')}],
+    when:['StrDate',{label:'When',type:'date',required:true,mapTo:at(K,'start')}],
+    place:['StrText',{label:'Where',type:'string',mapTo:at(K,'location')}],
+    about:['StrTextarea',{label:'About',type:'string',mapTo:text(K)}]},
+    values:{title:'The Safety Pins',when:{start:new Date(Date.now()+7*864e5).toISOString().slice(0,10)+'T19:30',tzid:'Europe/Prague'},place:'The cellar',about:'Doors at seven. Bring earplugs.'}},
+  Review:{id:'demo-review',fields:{
+    what:['StrText',{label:'What',type:'string',required:true,mapTo:json('what')}],
+    stars:['StrStars',{label:'Stars',type:'number',schema:{minimum:1,maximum:5},required:true,mapTo:json('stars')}],
+    text:['StrTextarea',{label:'In your words',type:'string',mapTo:json('text')}]},
+    values:{what:'Corner bakery',stars:4,text:'Good bread, short opening hours.'}},
+  Recipe:{id:'demo-recipe',fields:{
+    name:['StrText',{label:'Name',type:'string',required:true,mapTo:json('name')}],
+    minutes:['StrNumber',{label:'Minutes',type:'number',mapTo:json('minutes')}],
+    vegan:['StrCheckbox',{label:'Vegan',type:'boolean',mapTo:json('vegan')}],
+    steps:['StrTextarea',{label:'How to make it',type:'string',mapTo:json('steps')}]},
+    values:{name:'Potato soup',minutes:40,vegan:true,steps:'Fry the onion. Add potatoes and water. Cook until soft.'}},
+};
+const manifest=(name,{id,fields})=>({$schema:'stufftr:manifest@0.1.0',id,version:'1.0.0',metadata:{name},body:[{format:'json-render@0.24',spec:{root:'post',elements:{post:{type:'StrPost',props:{hideParts:['card','menu']},children:Object.keys(fields)},...Object.fromEntries(Object.entries(fields).map(([k,[type,props]])=>[k,{type,props,children:[]}]))}}}]});
+const $=(id)=>document.getElementById(id), group=document.querySelector('.pick');
+const S=import('/kit/stufftr.js'); let run=0, version=0; // the kit remembers an event by its id, so each change gets another
+async function show(name){
+  const mine=++run, type=TYPES[name], m=manifest(name,type);
+  for(const b of group.children)b.setAttribute('aria-pressed',b.textContent===name);
+  // Only the fields; the few lines around them are the same for every description
+  $('says').textContent=Object.entries(type.fields).map(([k,[t,p]])=>`"${k}": {\n  "type": "${t}",\n  "props": {\n${Object.entries(p).map(([a,v])=>`    "${a}": ${JSON.stringify(v)}`).join(',\n')}\n  }\n}`).join(',\n');
+  try{
+    const kit=await S, loaded=await kit.loadForRender(m); if(mine!==run)return;
+    kit.registerManifestAt(m.id,m); $('wait').hidden=true;
+    const form=document.createElement('str-render'); form.id='form';
+    Object.assign(form,{spec:loaded.spec,post:loaded.post,output:loaded.output,state:{post:type.values},host:{mode:'compose'},publisher:async()=>{throw new Error('On a real page this asks you to sign the post. Here nothing is sent.')}});
+    const draw=(values)=>{
+      const made=kit.validateAndCoordinate(loaded.post,values,{pubkey:'0'.repeat(64),selectedFormatId:'',dTag:m.id});
+      $('problem').textContent=made.validationError?'Something required is still empty.':'';
+      if(made.validationError)return;
+      const seen=document.createElement('str-post'); Object.assign(seen,{id:'seen',mode:'view',postType:m.id,event:{...made.bundle.events[0],id:(++version).toString(16).padStart(64,'0'),pubkey:'0'.repeat(64),sig:''}});
+      $('seen').replaceWith(seen);
+    };
+    let soon; form.addEventListener('str-state-change',(e)=>{clearTimeout(soon);soon=setTimeout(()=>draw(e.detail.state.post??{}),250)});
+    $('form').replaceWith(form); draw(type.values);
+  }catch(e){console.error(e);$('wait').hidden=false;$('wait').textContent='The live example could not be loaded.'}
+}
+for(const name in TYPES)group.append(Object.assign(document.createElement('button'),{type:'button',textContent:name,onclick:()=>show(name)}));
+show('Gig');
+</script>
+</body>
+</html>
