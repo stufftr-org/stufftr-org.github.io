@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>stufftr: parts for apps and pages on Nostr</title>
-<meta name="description" content="stufftr is an open toolkit for Nostr: styled components for the web and React, pages and post types described in JSON, private data with Evolu.">
+<title>stufftr: Stuff Transmitted by Relays</title>
+<meta name="description" content="stufftr is an open toolkit for apps on Nostr. Describe what you publish in a manifest; the kit builds the forms, views and pages for it.">
 <style>
 /* The look of our documentation sites (VitePress' default theme, as docs.shardsigner.com) */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1f);--soft:light-dark(#f6f6f7,#202127);--t1:light-dark(#3c3c43,#dfdfd6);--t2:light-dark(#67676c,#98989f);--line:light-dark(#e2e2e3,#2e2e32);--brand:light-dark(#7c3aed,#c4b5fd);--alt:light-dark(#ebebef,#32363f)}
@@ -15,8 +15,8 @@ a{color:var(--brand);font-weight:500;text-underline-offset:2px}
 .wrap{max-width:1152px;margin:0 auto} .pad{padding-inline:clamp(1.5rem,5vw,4rem)}
 nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center;min-height:64px;padding-inline:clamp(1.5rem,2.5vw,2rem);font-size:.875rem}
 nav strong{font-size:1rem;margin-right:auto;font-weight:600} nav a{color:inherit;text-decoration:none;padding:.6rem 0} nav a:hover{color:var(--brand)}
-.hero{padding-block:clamp(2.5rem,7vw,5rem) clamp(2.5rem,5vw,4rem)}
-h1{margin:0;font-size:clamp(2rem,6.2vw,3.5rem);line-height:1.15;letter-spacing:-.4px;font-weight:700;max-width:16ch} h1 span{display:block;color:var(--brand)}
+.hero{padding-block:clamp(2.5rem,7vw,5rem) 0}
+h1{margin:0;font-size:clamp(2rem,6.2vw,3.5rem);line-height:1.15;letter-spacing:-.4px;font-weight:700;max-width:20ch} h1 span{display:block;color:var(--brand)}
 .tag{margin:.75rem 0 0;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.5;font-weight:500;color:var(--t2);max-width:36em}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 1.25rem;border-radius:22px;background:var(--alt);color:var(--t1);font-size:.875rem;font-weight:600;text-decoration:none}
@@ -27,58 +27,67 @@ h2+p{margin:0 0 1.5rem;max-width:46rem}
 .card{background:var(--soft);border:1px solid var(--soft);border-radius:12px;padding:1.5rem;color:inherit;font-weight:400;text-decoration:none} a.card:hover{border-color:var(--brand)}
 .card h3{margin:0;font-size:1rem;line-height:1.5;font-weight:600} .card p{margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--t2)}
 pre{margin:1rem 0;padding:1.25rem 1.5rem;border-radius:8px;background:var(--soft);overflow-x:auto;font:.875rem/1.7 ui-monospace,Menlo,Consolas,monospace}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2.5rem;margin:1.5rem 0;padding-left:1.25rem}
 .list{columns:2;column-gap:3rem;padding-left:1.25rem;margin:0} .list li{margin:.35rem 0}
-.note{margin-top:clamp(2rem,5vw,3rem);padding:1rem;border-radius:8px;background:light-dark(#fcf4dc,#3a3120);font-size:.875rem} .note strong{display:block}
+.note{margin-top:2rem;padding:1rem;border-radius:8px;background:light-dark(#fcf4dc,#3a3120);font-size:.875rem} .note strong{display:block}
 footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text-align:center;font-size:.875rem;color:var(--t2)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
 @media(max-width:60rem){.cards,.cards.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:48rem){.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:38rem){.cards,.cards.three{grid-template-columns:minmax(0,1fr)}.list{columns:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><strong>stufftr</strong><a href="#framework">Framework</a><a href="/kit/examples/">Examples</a><a href="#docs">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a><a href="https://app.stufftr.org/">App</a></nav>
+<nav aria-label="Main"><strong>stufftr</strong><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#docs">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a></nav>
 <main class="wrap pad">
 <div class="hero">
-  <h1><span>stufftr</span>Parts for apps and pages on Nostr</h1>
-  <p class="tag">Ready components, and post types and whole pages written as JSON. Use the app, open an example, or build your own.</p>
-  <div class="row"><a class="go main" href="https://app.stufftr.org/">Open the app</a><a class="go" href="/kit/examples/">Examples</a><a class="go" href="#docs">Documentation</a><a class="go" href="https://github.com/stufftr-org/kit">GitHub</a></div>
-</div>
-<div class="cards ">
-  <a class="card" href="https://app.stufftr.org/"><h3>The app</h3><p>Private chats and groups, in the browser or installed on your phone.</p></a>
-  <a class="card" href="/kit/examples/"><h3>Examples</h3><p>Gigs, maps, wiki pages, chat and more. Open one, then read its source.</p></a>
-  <a class="card" href="/kit/examples/dashboard-demo/"><h3>Pages</h3><p>Lists, calendars, maps and menus put together as one JSON, without code.</p></a>
-  <a class="card" href="#framework"><h3>The framework</h3><p>Components and packages for your own app, with or without our interface.</p></a>
+  <h1><span>stufftr</span>Stuff Transmitted by Relays</h1>
+  <p class="tag">An open toolkit for apps on <a href="https://nostr.com">Nostr</a>. You describe what you publish in a manifest: a review, a gig, a wiki page, a list. The kit builds the forms, views and pages for it, and every app that uses the kit can show the same data.</p>
+  <div class="row"><a class="go main" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="https://app.stufftr.org/">Open the app</a><a class="go" href="#docs">Read the documentation</a></div>
+  <div class="note"><strong>Alpha</strong>Early work: the packages, the manifest format and the names still change before version 1.</div>
 </div>
 
-<h2 id="framework">The framework</h2>
-<p>Take all of it or one package. Two lines are enough to start in any HTML page:</p>
+<h2 id="how">How it works</h2>
+<ol class="how">
+  <li><strong>Describe it.</strong> A manifest names the fields and where each goes in the Nostr event. This one is a café review.</li>
+  <li><strong>The kit builds it.</strong> The form, its checks, the published event and the view all come from the manifest. A page with lists, maps and menus is a manifest too.</li>
+  <li><strong>Others use it.</strong> Publish the manifest, and any app with the kit can write and show such reviews.</li>
+</ol>
+<pre tabindex="0" aria-label="The fields of a manifest for a café review"><code>"elements": {
+  "post":  { "type": "StrPost", "children": ["name", "stars"] },
+  "name":  { "type": "StrText", "props": { "label": "Café", "required": true,
+             "mapTo": [{ "kind": 30078, "target": "tag", "tagName": "title" }] } },
+  "stars": { "type": "StrStars", "props": { "label": "Rating",
+             "mapTo": [{ "kind": 30078, "target": "content", "path": "rating" }] } }
+}</code></pre>
+<p>You don’t have to write JSON by hand: the <a href="/kit/manifest-creator/">manifest creator</a> shows the form and the event while you add fields, for post types and for pages.</p>
+
+<h2 id="framework">What it is made of</h2>
+<p>Use all of it, or only one package. This is enough for a form in any HTML page:</p>
 <pre tabindex="0"><code>&lt;script type="module" src="https://stufftr.org/kit/stufftr.js"&gt;&lt;/script&gt;
 &lt;str-post mode="compose"&gt;&lt;/str-post&gt;</code></pre>
 <div class="cards three">
-  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/packages/web/README.md"><h3>Styled components</h3><p>Forms, feeds, calendars, maps, chat. As Web Components for any page, and for React. Light, dark, or your own theme.</p></a>
-  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md"><h3>Manifests</h3><p>A JSON file describes a post type or a whole page. The kit makes the form, the check and the view from it.</p></a>
-  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/adr/README.md"><h3>Open standards</h3><p>Manifests build on json-render, JSON Schema and JSON Logic. XState is planned, for steps and flows.</p></a>
-  <a class="card" href="https://nostr.com"><h3>Nostr</h3><p>Public posts are signed by their authors and readable in other apps. Works with any signer: an extension, a bunker, or a sign-in widget.</p></a>
-  <a class="card" href="https://evolu.dev"><h3>Evolu</h3><p>Private data: drafts, settings and a group’s own posts. Encrypted, offline first, synced between devices.</p></a>
-  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/USAGE_GUIDE.md"><h3>Only the logic</h3><p>Every package works without its interface, for React, another framework, or a script.</p></a>
+  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/packages/web/README.md"><h3>Styled components</h3><p>Forms, feeds, calendars, maps, menus, chat. Web Components for any page, and React. Light, dark, or your own theme.</p></a>
+  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md"><h3>Manifests</h3><p>Post types and whole pages as JSON. They can extend each other, and you can publish them for others to use.</p></a>
+  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/adr/README.md"><h3>Open standards</h3><p>json-render for the layout, JSON Schema for the values, JSON Logic for the rules. XState is planned, for steps and flows.</p></a>
+  <a class="card" href="https://nostr.com"><h3>Nostr</h3><p>What is public is signed by its author, kept by relays, and readable in other apps. Any signer works: an extension, a bunker, a sign-in widget.</p></a>
+  <a class="card" href="https://evolu.dev"><h3>Evolu</h3><p>What is private: drafts, settings, posts only for a group. Encrypted, works offline, synced between your devices.</p></a>
+  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/USAGE_GUIDE.md"><h3>Without our interface</h3><p>The logic is in packages of its own, so you can put your own design or framework on it.</p></a>
 </div>
 
-<h2 id="examples">Examples</h2>
-<p>These show what others can build, not everything the kit can do: a manifest can describe any kind of post.</p>
+<h2 id="examples">Made with it</h2>
+<p>Examples to try and to copy from. They are not the limit: a manifest can describe any kind of post.</p>
 <div class="cards three">
+  <a class="card" href="https://app.stufftr.org/"><h3>Chat app</h3><p>Private chats and groups at app.stufftr.org, also as an app on your phone</p></a>
   <a class="card" href="/kit/examples/gigs/"><h3>Gigs</h3><p>A gig calendar with band pages, calendar import and AI fill</p></a>
-  <a class="card" href="/kit/examples/chat-pwa/"><h3>Chat</h3><p>Private chats and groups as an installable app</p></a>
-  <a class="card" href="/kit/examples/communities/"><h3>Communities</h3><p>Channels, threads and an invite link, with pretend messages</p></a>
   <a class="card" href="/kit/examples/map-demo/"><h3>Map</h3><p>Places from Nostr and OpenStreetMap, with reviews</p></a>
   <a class="card" href="/kit/examples/wiki-demo/"><h3>Wiki</h3><p>Pages many people write</p></a>
-  <a class="card" href="/kit/examples/dashboard-demo/"><h3>Pages and themes</h3><p>A whole page, its editor and a theme editor</p></a>
+  <a class="card" href="/kit/examples/dashboard-demo/"><h3>A page as JSON</h3><p>Lists, a calendar and filters on one page, with its editor and themes</p></a>
   <a class="card" href="/kit/examples/support/"><h3>Support page</h3><p>Ways to support a person or a project</p></a>
-  <a class="card" href="/kit/examples/basic/"><h3>Basic</h3><p>Writing and showing posts in plain HTML</p></a>
-  <a class="card" href="/kit/examples/react-demo/"><h3>React</h3><p>The same with React</p></a>
-  <a class="card" href="/kit/examples/nextjs-demo/"><h3>Next.js</h3><p>The same with Next.js</p></a>
-  <a class="card" href="/kit/examples/pwa-share/"><h3>Share to an app</h3><p>An installable app that takes shared photos and links</p></a>
-  <a class="card" href="/kit/manifest-creator/"><h3>Manifest creator</h3><p>Describe your own post type and see its form</p></a>
+  <a class="card" href="/kit/examples/communities/"><h3>Communities</h3><p>Channels, threads and an invite link, with pretend messages</p></a>
+  <a class="card" href="/kit/examples/pwa-share/"><h3>Shared photos</h3><p>An installable app that takes photos and links from your phone</p></a>
+  <a class="card" href="/kit/examples/"><h3>Starting points</h3><p>Plain HTML, React and Next.js</p></a>
 </div>
 
 <h2 id="docs">Documentation</h2>
@@ -93,9 +102,7 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 <li><a href="https://github.com/stufftr-org/kit/blob/main/ARCHITECTURE.md">Architecture</a></li>
 <li><a href="https://github.com/stufftr-org/kit/blob/main/NOSTR_CONVENTIONS.md">Events on Nostr</a></li>
 </ul>
-
-<div class="note"><strong>Alpha</strong>Early work: the packages, the manifest format and the names still change before version 1.</div>
 </main>
-<footer>MIT licensed. stufftr: Stuff Transmitted by Relays. Formerly nostr-post.</footer>
+<footer>MIT licensed. Formerly nostr-post. <a href="https://github.com/stufftr-org/kit/issues">Report a problem</a></footer>
 </body>
 </html>
