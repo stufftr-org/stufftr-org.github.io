@@ -44,7 +44,7 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 <div class="hero">
   <h1><span>stufftr</span>Stuff Transmitted by Relays</h1>
   <p class="tag">An open toolkit for apps on <a href="https://nostr.com">Nostr</a>. You describe what you publish in a manifest: a review, a gig, a wiki page, a list. The kit builds the forms, views and pages for it, and every app that uses the kit can show the same data.</p>
-  <div class="row"><a class="go main" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="https://app.stufftr.org/">Open the app</a><a class="go" href="#docs">Read the documentation</a></div>
+  <div class="row"><a class="go main" href="https://app.stufftr.org/">Try the app</a><a class="go" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="#docs">Read the documentation</a></div>
   <div class="note"><strong>Alpha</strong>Early work: the packages, the manifest format and the names still change before version 1.</div>
 </div>
 
@@ -62,6 +62,8 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
              "mapTo": [{ "kind": 30078, "target": "content", "path": "rating" }] } }
 }</code></pre>
 <p>You don’t have to write JSON by hand: the <a href="/kit/manifest-creator/">manifest creator</a> shows the form and the event while you add fields, for post types and for pages.</p>
+<h3 id="ai">One format, ready for AI</h3>
+<p>Everything a manifest can hold is defined in <a href="/kit/manifest.schema.json">one JSON Schema</a>: every component, field, option and action. It is made from the code on every build, so it doesn’t go out of date. Give it to an AI, describe the form or page you want, and check the answer with the same file: most mistakes, like a wrong name or value, show up before anything is published.</p>
 
 <h2 id="framework">What it is made of</h2>
 <p>Use all of it, or only one package. This is enough for a form in any HTML page:</p>
@@ -82,7 +84,7 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
   <a class="card" href="https://app.stufftr.org/"><h3>Chat app</h3><p>Private chats and groups at app.stufftr.org, also as an app on your phone</p></a>
   <a class="card" href="/kit/examples/gigs/"><h3>Gigs</h3><p>A gig calendar with band pages, calendar import and AI fill</p></a>
   <a class="card" href="/kit/examples/map-demo/"><h3>Map</h3><p>Places from Nostr and OpenStreetMap, with reviews</p></a>
-  <a class="card" href="/kit/examples/wiki-demo/"><h3>Wiki</h3><p>Pages many people write</p></a>
+  <a class="card" href="/kit/examples/wiki-demo/"><h3>Wiki</h3><p>Pages many people write. AI fill, as in Gigs, is planned</p></a>
   <a class="card" href="/kit/examples/dashboard-demo/"><h3>A page as JSON</h3><p>Lists, a calendar and filters on one page, with its editor and themes</p></a>
   <a class="card" href="/kit/examples/support/"><h3>Support page</h3><p>Ways to support a person or a project</p></a>
   <a class="card" href="/kit/examples/communities/"><h3>Communities</h3><p>Channels, threads and an invite link, with pretend messages</p></a>
@@ -95,7 +97,7 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 <ul class="list">
 <li><a href="https://github.com/stufftr-org/kit/blob/main/QUICKSTART.md">Quick start</a></li>
 <li><a href="https://github.com/stufftr-org/kit/blob/main/USAGE_GUIDE.md">Usage guide</a></li>
-<li><a href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md">Manifest format</a></li>
+<li><a href="https://github.com/stufftr-org/kit/blob/main/MANIFEST.md">Manifest format</a> and its <a href="/kit/manifest.schema.json">JSON Schema</a></li>
 <li><a href="https://github.com/stufftr-org/kit/blob/main/packages/cdn/README.md">The script file and its parts</a></li>
 <li><a href="https://github.com/stufftr-org/kit/blob/main/INTEGRATION.md">Put it into your app</a></li>
 <li><a href="https://github.com/stufftr-org/kit/blob/main/PLUGINS.md">Write a plugin</a></li>
