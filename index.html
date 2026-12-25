@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>stufftr: make a page for your people</title>
-<meta name="description" content="stufftr is an open toolkit for pages and apps on Nostr: a calendar, reviews, a map, a feed, a chat, in your own look and on your own site.">
+<title>stufftr: pages and apps for your people</title>
+<meta name="description" content="stufftr is an open toolkit for pages and apps on Nostr: calendars, reviews, maps, articles, chats and private data, in your own style and on your own site.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#191613,#f3eee8);--soft:light-dark(#5c554d,#b9b0a6);--line:light-dark(#ddd6cd,#3a342e);--panel:light-dark(#f4efe8,#1f1b18);--hot:#ff5a36;--on:#191613;--link:light-dark(#b52a0c,#ff9b80)}
 *{box-sizing:border-box;min-width:0}
@@ -36,9 +36,10 @@ nav strong{font-size:1.3rem;margin-right:auto} nav a{padding:.6rem 0}
 .shots img{grid-area:1/1;width:100%;visibility:hidden}
 #l1:checked~.shots .s1,#l2:checked~.shots .s2,#l3:checked~.shots .s3{visibility:visible}
 section{padding:clamp(3rem,8vw,6rem) 0}
-.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem);margin-top:2rem}
-.parts img{border:1px solid var(--line);border-radius:10px;margin-bottom:1rem}
-.parts p{margin:.35em 0;color:var(--soft)}
+.things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3rem);list-style:none;padding:0;margin:2rem 0}
+.things li{padding:1.1rem 0;border-top:1px solid var(--line)}
+.things a{font-size:1.25rem;font-weight:700;letter-spacing:-.01em} .things span{display:block;color:var(--soft);margin-top:.2rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4rem);margin-top:2rem}
 .panel{background:var(--panel)}
 .start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-top:2rem}
 .start>div{border-top:4px solid var(--hot);padding-top:1rem}
@@ -49,7 +50,7 @@ pre{margin:1rem 0;padding:1rem;overflow:auto;background:var(--bg);border:1px sol
 small,footer{color:var(--soft)} .hot small{color:inherit}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.95rem}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px} .hot :focus-visible{outline-color:#fff}
-@media(max-width:52rem){.parts,.start{grid-template-columns:minmax(0,1fr)}.docs{columns:1}.shots{height:auto;aspect-ratio:4/3}.shots img{width:170%;max-width:none}}
+@media(max-width:52rem){.things,.two,.start{grid-template-columns:minmax(0,1fr)}.docs{columns:1}.shots{height:auto;aspect-ratio:4/3}.shots img{width:170%;max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -58,33 +59,45 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.95rem}
   <nav aria-label="Main"><strong>stufftr</strong><a href="#docs">Documentation</a><a href="/kit/examples/">Examples</a><a href="https://github.com/stufftr-org/kit">GitHub</a><a href="https://app.stufftr.org/">App</a></nav>
   <div class="top">
     <h1>Make a page for your people.</h1>
-    <p>A calendar, reviews, a map, a feed, a chat. Pick the parts, give them your look, and put them on your own site.</p>
+    <p>stufftr is a box of parts for pages and small apps: calendars, reviews, maps, articles, chats. You pick the parts and the style. It runs on your own site.</p>
     <div class="row"><a class="go main" href="https://app.stufftr.org/">Open the app</a><a class="go" href="#start">Make something</a></div>
     <fieldset class="looks">
-      <legend>One page, three looks</legend>
-      <input type="radio" name="look" id="l1" checked><label for="l1">Zine</label>
-      <input type="radio" name="look" id="l2"><label for="l2">Dark</label>
-      <input type="radio" name="look" id="l3"><label for="l3">Colour</label>
+      <legend>Three pages made with it</legend>
+      <input type="radio" name="look" id="l1" checked><label for="l1">A gig zine</label>
+      <input type="radio" name="look" id="l2"><label for="l2">A café guide</label>
+      <input type="radio" name="look" id="l3"><label for="l3">A club</label>
       <div class="shots">
-        <img class="s1" src="img/zine.webp" width="1680" height="1140" alt="A gig calendar for one month in black and white with a typewriter font">
-        <img class="s2" src="img/dark.webp" width="1680" height="1140" loading="lazy" alt="The same calendar, red on black">
-        <img class="s3" src="img/colour.webp" width="1680" height="1140" loading="lazy" alt="The same calendar on warm yellow with round corners">
+        <img class="s1" src="img/zine.webp" width="1680" height="1140" alt="A gig calendar like a photocopied zine: black on white, typewriter letters">
+        <img class="s2" src="img/cafes.webp" width="1680" height="1140" loading="lazy" alt="Café reviews on soft round cards in cream and brown, with the average rating beside them">
+        <img class="s3" src="img/club.webp" width="1680" height="1140" loading="lazy" alt="A club’s page in yellow and pink with thick black frames: next nights, news, photos and an article side by side">
       </div>
     </fieldset>
   </div>
 </div></header>
 <main>
 <section><div class="wrap">
-  <h2>What’s in the box</h2>
-  <div class="parts">
-    <div><img src="img/reviews.webp" width="750" height="504" loading="lazy" alt="A concert review with five stars"><h3>Reviews</h3><p>Of concerts, places, films, beer. Or make up your own kind.</p></div>
-    <div><img src="img/band.webp" width="750" height="504" loading="lazy" alt="A band’s page with its genre, text and gigs"><h3>Pages for bands and places</h3><p>Anybody can add to them. Gigs and photos collect there.</p></div>
-    <div><img src="img/feed.webp" width="750" height="504" loading="lazy" alt="Short posts by friends"><h3>A feed of your people</h3><p>You choose whose posts show.</p></div>
-  </div>
-  <p>Also calendars, maps, articles, lists, and private chats and groups. <a href="/kit/examples/">See them working</a></p>
-  <p><small>The pictures show the real parts with made-up bands and gigs.</small></p>
+  <h2>What you can make</h2>
+  <ul class="things">
+    <li><a href="/kit/examples/gigs/">Calendars</a><span>Gigs, meetups, courses. Import and export calendar files.</span></li>
+    <li><a href="/kit/examples/basic/">Reviews</a><span>Of anything. You decide what people rate.</span></li>
+    <li><a href="/kit/examples/map-demo/">Maps</a><span>Places from OpenStreetMap, with your people’s reviews.</span></li>
+    <li><a href="/kit/examples/wiki-demo/">Shared pages</a><span>Bands, venues, beers: like a wiki, anybody can add to them.</span></li>
+    <li><a href="/kit/examples/react-demo/">Articles and feeds</a><span>Long texts, short notes, photos, comments.</span></li>
+    <li><a href="/kit/examples/chat-pwa/">Chat</a><span>Private chats and groups, or open channels.</span></li>
+    <li><a href="/kit/examples/dashboard-demo/">Whole pages</a><span>Put parts side by side and choose a style.</span></li>
+    <li><a href="/kit/examples/support/">Support pages</a><span>Ways to support a person or a project.</span></li>
+    <li><a href="/kit/manifest-creator/">Your own kind</a><span>Describe a post type; its form and its view come with it.</span></li>
+  </ul>
+  <p><small>The three pages above are examples with made-up bands, cafés and people. The parts are real, and only a theme makes the style.</small></p>
 </div></section>
-<section class="panel" id="start"><div class="wrap">
+<section class="panel"><div class="wrap">
+  <h2>Public where you want it, private where you don’t</h2>
+  <div class="two">
+    <div><h3>Public posts</h3><p>They go to <a href="https://nostr.com">Nostr</a>, a network of many servers. You sign them, so they are yours, and other apps can show them too. A gig from your page also appears in other calendars that read Nostr.</p></div>
+    <div><h3>Private data</h3><p>Drafts, settings and posts only for your group stay off the public network. They are encrypted, work offline, and sync between your devices with <a href="https://evolu.dev">Evolu</a>. Chats can be end-to-end encrypted.</p></div>
+  </div>
+</div></section>
+<section id="start"><div class="wrap">
   <h2>Three ways to start</h2>
   <div class="start">
     <div><h3>Use the app</h3><p>Chat with friends and groups, in the browser or installed on your phone.</p><p><a href="https://app.stufftr.org/">Open the app</a></p></div>
@@ -92,10 +105,6 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.95rem}
     <div><h3>Add it to your site</h3><p>Two lines in any HTML page.</p><pre>&lt;script type="module" src="https://stufftr.org/kit/stufftr.js"&gt;&lt;/script&gt;
 &lt;str-post mode="compose"&gt;&lt;/str-post&gt;</pre></div>
   </div>
-</div></section>
-<section><div class="wrap">
-  <h2>Your posts aren’t locked in</h2>
-  <p>What you publish goes to <a href="https://nostr.com">Nostr</a>, a network of many servers. Posts are signed by the people who write them and kept on several of them, called relays. A gig from your page also shows up in other calendars that read Nostr, and if your site closes, the relays can still have your posts.</p>
 </div></section>
 <section class="panel" id="docs"><div class="wrap">
   <h2>Documentation</h2>
