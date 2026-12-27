@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stufftr: Stuff Transmitted by Relays</title>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="For AI agents">
 <meta name="description" content="stufftr is an open toolkit for apps on Nostr. Describe what you publish in a manifest; the kit builds the forms, views and pages for it.">
 <style>
 /* The look of our documentation sites (VitePress' default theme, as docs.shardsigner.com) */
@@ -28,23 +29,22 @@ h2+p{margin:0 0 1.5rem;max-width:46rem}
 .card h3{margin:0;font-size:1rem;line-height:1.5;font-weight:600} .card p{margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--t2)}
 pre{margin:1rem 0;padding:1.25rem 1.5rem;border-radius:8px;background:var(--soft);overflow-x:auto;font:.875rem/1.7 ui-monospace,Menlo,Consolas,monospace}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2.5rem;margin:1.5rem 0;padding-left:1.25rem}
-.list{columns:2;column-gap:3rem;padding-left:1.25rem;margin:0} .list li{margin:.35rem 0}
 .note{margin-top:2rem;padding:1rem;border-radius:8px;background:light-dark(#fcf4dc,#3a3120);font-size:.875rem} .note strong{display:block}
 footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text-align:center;font-size:.875rem;color:var(--t2)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
 @media(max-width:60rem){.cards,.cards.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:48rem){.how{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:38rem){.cards,.cards.three{grid-template-columns:minmax(0,1fr)}.list{columns:1}}
+@media(max-width:38rem){.cards,.cards.three{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><strong>stufftr</strong><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#docs">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a></nav>
+<nav aria-label="Main"><strong>stufftr</strong><a href="#how">How it works</a><a href="#examples">Examples</a><a href="/kit/docs/">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a></nav>
 <main class="wrap pad">
 <div class="hero">
   <h1><span>stufftr</span>Stuff Transmitted by Relays</h1>
   <p class="tag">An open toolkit for apps on <a href="https://nostr.com">Nostr</a>. You describe what you publish in a manifest: a review, a gig, a wiki page, a list. The kit builds the forms, views and pages for it, and every app that uses the kit can show the same data.</p>
-  <div class="row"><a class="go main" href="https://app.stufftr.org/">Try the app</a><a class="go" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="#docs">Read the documentation</a></div>
+  <div class="row"><a class="go main" href="https://app.stufftr.org/">Try the app</a><a class="go" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="/kit/docs/guide/getting-started">Read the documentation</a></div>
   <div class="note"><strong>Alpha</strong>Early work: the packages, the manifest format and the names still change before version 1.</div>
 </div>
 
@@ -64,7 +64,11 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 <p>You don’t have to write JSON by hand: the <a href="/kit/manifest-creator/">manifest creator</a> shows the form and the event while you add fields, for post types and for pages.</p>
 <h3 id="ai">One format, ready for AI</h3>
 <p>Everything a manifest can hold is defined in <a href="/kit/manifest.schema.json">one JSON Schema</a>: every component, field, option and action. It is made from the code on every build, so it doesn’t go out of date. Give it to an AI, describe the form or page you want, and check the answer with the same file: most mistakes, like a wrong name or value, show up before anything is published.</p>
-<p>You can also ask in a chat: Claude can show you a working draft with made-up posts, and you take its manifest to the manifest creator. <a href="/kit/docs/guide/with-ai">How to ask for it</a>.</p>
+<p>You can also ask in a chat: Claude can show you a working draft with made-up posts, and you take its manifest to the manifest creator. Say this to Claude Code or another agent that can open web pages:</p>
+<pre tabindex="0" aria-label="What to ask an AI agent"><code>Read https://stufftr.org/kit/docs/skills/build-with-stufftr/SKILL.md
+and make me a page with punk concerts in Prague beside notes about punk.
+Show me a draft.</code></pre>
+<p>That file is a <a href="/kit/docs/skills/build-with-stufftr/SKILL.md">skill</a>: what to load, how to write a manifest and how to check it. All of the documentation is there for agents too, listed in <a href="/llms.txt">llms.txt</a>. <a href="/kit/docs/guide/with-ai">More about working with an AI</a>.</p>
 
 <h2 id="framework">What it is made of</h2>
 <p>Use all of it, or only one package. This is enough for a form in any HTML page:</p>
@@ -73,7 +77,7 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 <div class="cards three">
   <a class="card" href="/kit/docs/components/"><h3>Styled components</h3><p>Forms, feeds, calendars, maps, menus, chat. Web Components for any page, and React. Light, dark, or your own theme.</p></a>
   <a class="card" href="/kit/docs/reference/manifest"><h3>Manifests</h3><p>Post types and whole pages as JSON. They can extend each other, and you can publish them for others to use.</p></a>
-  <a class="card" href="https://github.com/stufftr-org/kit/blob/main/adr/README.md"><h3>Open standards</h3><p>json-render for the layout, JSON Schema for the values, JSON Logic for the rules. XState is planned, for steps and flows.</p></a>
+  <a class="card" href="/kit/docs/reference/decisions/"><h3>Open standards</h3><p>json-render for the layout, JSON Schema for the values, JSON Logic for the rules. XState is planned, for steps and flows.</p></a>
   <a class="card" href="https://nostr.com"><h3>Nostr</h3><p>What is public is signed by its author, kept by relays, and readable in other apps. Any signer works: an extension, a bunker, a sign-in widget.</p></a>
   <a class="card" href="https://evolu.dev"><h3>Evolu</h3><p>What is private: drafts, settings, posts only for a group. Encrypted, works offline, synced between your devices.</p></a>
   <a class="card" href="/kit/docs/guide/headless"><h3>Without our interface</h3><p>The logic is in packages of its own, so you can put your own design or framework on it.</p></a>
@@ -94,19 +98,14 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 </div>
 
 <h2 id="docs">Documentation</h2>
-<p>The <a href="/kit/docs/">documentation site</a> has the guides, pages for the people using the apps, the references, and a page for every component with a live example, its code and its options. For AI agents there is <a href="/kit/docs/llms.txt">llms.txt</a>.</p>
-<ul class="list">
-<li><a href="/kit/docs/guide/getting-started">Getting started</a></li>
-<li><a href="/kit/docs/components/">Components</a>, each with a live example</li>
-<li><a href="/kit/docs/guide/post-types">Post types and pages</a>, and the <a href="/kit/docs/reference/manifest">manifest format</a> with its <a href="/kit/manifest.schema.json">JSON Schema</a></li>
-<li><a href="/kit/docs/guide/with-ai">With an AI</a>: a draft in a chat, and the skill for your agent</li>
-<li><a href="/kit/docs/guide/react">React and Next.js</a></li>
-<li><a href="https://github.com/stufftr-org/kit/blob/main/packages/cdn/README.md">The script file and its parts</a></li>
-<li><a href="/kit/docs/guide/plugins">Write a plugin</a></li>
-<li><a href="/kit/docs/users/what-is-it">For people using the apps</a></li>
-<li><a href="/kit/docs/reference/architecture">How it's built</a> and <a href="/kit/docs/reference/decisions/">the decisions</a></li>
-<li><a href="/kit/docs/reference/nostr-conventions">Events on Nostr</a></li>
-</ul>
+<p>Every component has a page with a live example, its code and its options.</p>
+<div class="cards">
+  <a class="card" href="/kit/docs/guide/getting-started"><h3>Guide</h3><p>Start here: one script tag, then post types, pages, sign-in, styling and putting it online.</p></a>
+  <a class="card" href="/kit/docs/components/"><h3>Components</h3><p>All of them, by group, to try and to copy from.</p></a>
+  <a class="card" href="/kit/docs/reference/manifest"><h3>Reference</h3><p>The manifest format, the events on Nostr, the packages, and why it is built this way.</p></a>
+  <a class="card" href="/kit/docs/users/what-is-it"><h3>For people using the apps</h3><p>What this is, where your data is, and using another device.</p></a>
+</div>
+<p><a class="go main" href="/kit/docs/">Open the documentation</a></p>
 </main>
 <footer>MIT licensed. Formerly nostr-post. <a href="https://github.com/stufftr-org/kit/issues">Report a problem</a></footer>
 </body>

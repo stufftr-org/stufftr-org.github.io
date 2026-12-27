@@ -1,0 +1,17 @@
+# stufftr
+
+> An open toolkit for apps on Nostr. A manifest (JSON) describes a post type or a page; the kit builds the forms, views and pages for it, as Web Components for any page and as React components.
+
+To build something with it, read the skill first: it says what to load, how to write a manifest and how to check it.
+
+## Start here
+
+- [Skill: build-with-stufftr](https://stufftr.org/kit/docs/skills/build-with-stufftr/SKILL.md): what to choose, load, write and check
+- [The documentation's llms.txt](https://stufftr.org/kit/docs/llms.txt): every page of the guide, the components and the reference
+- [Manifest JSON Schema](https://stufftr.org/kit/manifest.schema.json): the whole format; check a manifest against it
+
+## Optional
+
+- [Everything in one file](https://stufftr.org/kit/docs/llms-full.txt): the documentation as one text, long
+- [The skill, the main guides and every component in one file](https://stufftr.org/kit/docs/skills/build-with-stufftr/reference.md): shorter, to put beside a page an AI will change later
+- [Source code](https://github.com/stufftr-org/kit)
