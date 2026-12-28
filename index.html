@@ -39,12 +39,12 @@ footer{margin-top:4rem;padding:2rem 1.5rem;border-top:1px solid var(--line);text
 </style>
 </head>
 <body>
-<nav aria-label="Main"><strong>stufftr</strong><a href="#how">How it works</a><a href="#examples">Examples</a><a href="/kit/docs/">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a></nav>
+<nav aria-label="Main"><strong>stufftr</strong><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#yours">Make it yours</a><a href="/kit/docs/">Documentation</a><a href="https://github.com/stufftr-org/kit">GitHub</a></nav>
 <main class="wrap pad">
 <div class="hero">
   <h1><span>stufftr</span>Stuff Transmitted by Relays</h1>
   <p class="tag">An open toolkit for apps on <a href="https://nostr.com">Nostr</a>. You describe what you publish in a manifest: a review, a gig, a wiki page, a list. The kit builds the forms, views and pages for it, and every app that uses the kit can show the same data.</p>
-  <div class="row"><a class="go main" href="https://app.stufftr.org/">Try the app</a><a class="go" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="/kit/docs/guide/getting-started">Read the documentation</a></div>
+  <div class="row"><a class="go main" href="https://app.stufftr.org/">Try the showcase app</a><a class="go" href="/kit/manifest-creator/">Make a manifest</a><a class="go" href="/kit/docs/guide/getting-started">Read the documentation</a></div>
   <div class="note"><strong>Alpha</strong>Early work: the packages, the manifest format and the names still change before version 1.</div>
 </div>
 
@@ -86,7 +86,7 @@ Show me a draft.</code></pre>
 <h2 id="examples">Made with it</h2>
 <p>Examples to try and to copy from. They are not the limit: a manifest can describe any kind of post.</p>
 <div class="cards three">
-  <a class="card" href="https://app.stufftr.org/"><h3>The app</h3><p>Private chats and groups, and any manifest you open by link or as JSON, at app.stufftr.org. Also as an app on your phone</p></a>
+  <a class="card" href="https://app.stufftr.org/"><h3>The showcase app</h3><p>Shows what the kit can do: private chats and groups, and any manifest you open by link or as JSON. The app is a manifest itself, and runs on your phone too</p></a>
   <a class="card" href="/kit/examples/gigs/"><h3>Gigs</h3><p>A gig calendar with band pages, calendar import and AI fill</p></a>
   <a class="card" href="/kit/examples/map-demo/"><h3>Map</h3><p>Places from Nostr and OpenStreetMap, with reviews</p></a>
   <a class="card" href="/kit/examples/wiki-demo/"><h3>Wiki</h3><p>Pages many people write. AI fill, as in Gigs, is planned</p></a>
@@ -95,6 +95,14 @@ Show me a draft.</code></pre>
   <a class="card" href="/kit/examples/communities/"><h3>Communities</h3><p>Channels, threads and an invite link, with pretend messages</p></a>
   <a class="card" href="/kit/examples/pwa-share/"><h3>Shared photos</h3><p>An installable app that takes photos and links from your phone</p></a>
   <a class="card" href="/kit/examples/"><h3>Starting points</h3><p>Plain HTML, React and Next.js</p></a>
+</div>
+
+<h2 id="yours">Make it yours</h2>
+<p>All of it is made to be taken: use one part, or copy a whole app and change it.</p>
+<div class="cards three">
+  <a class="card" href="/kit/docs/guide/embedding"><h3>Put it on your site</h3><p>“Embed / Share” in a post’s “⋯” menu gives you code to paste into any website: one post, a feed, a calendar or a form.</p></a>
+  <a class="card" href="/kit/docs/guide/deploying"><h3>Publish it on Nostr</h3><p>From the same menu, a page goes online as an nsite: a site on Nostr, with no hosting account. Any other host for plain files works too.</p></a>
+  <a class="card" href="https://github.com/stufftr-org/app/fork"><h3>Fork the app</h3><p>It has no build step: change the menu in app.json, and put the folder on any host for plain files.</p></a>
 </div>
 
 <h2 id="docs">Documentation</h2>
